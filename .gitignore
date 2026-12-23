@@ -1,0 +1,17 @@
+# Build
+/build/
+/cmake-build-*/
+/compile_commands.json
+
+# Cache
+/.cache/
+
+# Render output
+/triangle.ppm
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
