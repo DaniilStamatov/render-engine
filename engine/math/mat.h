@@ -14,11 +14,25 @@ template <std::size_t Rows, std::size_t Cols, typename T> struct mat {
 
     return result;
   }
-
+  [[nodiscard]] constexpr auto &operator[](this auto &self, std::size_t col) {
+    assert(col < Cols);
+    return self.data[col];
+  }
   [[nodiscard]] constexpr auto &operator[](this auto &self, std::size_t row,
                                            std::size_t col) {
     assert(row < Rows && col < Cols);
     return self.data[col][row];
+  }
+
+  static constexpr mat from_mat3(const mat<3, 3, T> &m)
+    requires(Rows == 4 && Cols == 4)
+  {
+    auto result = identity();
+    for (std::size_t i = 0; i < 3; ++i) {
+      result[i] = vec<4, T>::from_vec3(m[i], 0.0);
+    }
+
+    return result;
   }
 
   std::array<vec<Rows, T>, Cols> data{};
@@ -46,7 +60,7 @@ template <std::size_t Rows, std::size_t Inner, std::size_t Cols, typename T>
 
   mat<Rows, Cols, R> result{};
   for (std::size_t col = 0; col < Cols; ++col) {
-    result.data[col] = lhs * rhs.data[col];
+    result[col] = lhs * rhs[col];
   }
   return result;
 }

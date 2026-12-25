@@ -22,3 +22,20 @@ target_precompile_headers(engine PRIVATE
   <string>
   <cmath>
 )
+
+option(BUILD_TESTING "Build the engine tests" OFF)
+if(BUILD_TESTING)
+  enable_testing()
+  find_package(GTest CONFIG REQUIRED)
+  include(GoogleTest)
+
+  add_executable(engine_tests
+    tests/math_test.cc
+    tests/clipping_test.cc
+    tests/rasterizer_test.cc
+    engine/src/render/software/rasterizer.cc
+  )
+  target_include_directories(engine_tests PRIVATE engine)
+  target_link_libraries(engine_tests PRIVATE GTest::gtest_main)
+  gtest_discover_tests(engine_tests)
+endif()

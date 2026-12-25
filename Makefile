@@ -21,3 +21,9 @@ clean:
 
 rebuild: clean
 	$(MAKE) build
+
+.PHONY: test
+test:
+	cmake -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) -DBUILD_TESTING=ON
+	cmake --build $(BUILD_DIR) --target engine_tests --parallel $(JOBS)
+	ctest --test-dir $(BUILD_DIR) --output-on-failure --no-tests=error

@@ -1,5 +1,7 @@
 #pragma once
-#include "assert.h"
+#include <cassert>
+#include <cmath>
+#include <cstddef>
 
 namespace engine::math {
 template <std::size_t N, typename T> struct vec;
@@ -19,7 +21,7 @@ template <typename T> struct vec<3, T> {
   T x;
   T y;
   T z;
-
+  [[nodiscard]] constexpr vec<2, T> xy() const { return {x, y}; }
   [[nodiscard]] constexpr auto &operator[](this auto &self, size_t i) {
     assert(i < 3);
     switch (i) {
@@ -39,6 +41,10 @@ template <typename T> struct vec<4, T> {
   T z;
   T w;
 
+  static constexpr vec from_vec3(const vec<3, T> &v, T w) {
+    return {v.x, v.y, v.z, w};
+  }
+
   [[nodiscard]] constexpr auto &operator[](this auto &self, size_t i) {
     assert(i < 4);
     switch (i) {
@@ -57,7 +63,6 @@ template <typename T> struct vec<4, T> {
 using vec2 = vec<2, float>;
 using vec3 = vec<3, float>;
 using vec4 = vec<4, float>;
-
 [[nodiscard]] constexpr float det(vec2 a, vec2 b) {
   return a.x * b.y - a.y * b.x;
 }
